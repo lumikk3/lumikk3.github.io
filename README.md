@@ -1,6 +1,6 @@
 # 钟悦 · AI Agent / RAG 工程作品集
 
-现代极简深色编辑风格的单页静态作品集，重点展示两个项目：
+浅色极简编辑风格的单页静态作品集：纸白底、墨黑字、衬线强调与细线分隔，重点展示两个项目：
 
 - **review-runtime**：可审计代码评审 Agent Runtime（状态机、四档预算、工具治理、MCP/A2A、trace / replay）
 - **cook-rag**：「尝尝咸淡」Agentic RAG 菜谱问答（四路召回、RRF + rerank、Judge 与引用闭环）
@@ -22,7 +22,7 @@ python -m http.server 8080
 ```text
 index.html            单页站点
 styles.css            全站样式与响应式
-main.js               导航、动效、Trace 控制台、项目图库与灯箱
+main.js               导航、滚动动效、项目图库与灯箱
 404.html              GitHub Pages 404 页
 assets/fonts/         本地子集字体
 assets/projects/      两个项目的真实截图

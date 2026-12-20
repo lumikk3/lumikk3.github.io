@@ -8,69 +8,44 @@
 @font-face{font-family:'ZY Serif';src:url('fonts/noto-serif-sc-subset.woff2') format('woff2');font-weight:200 900;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-body{position:relative;background:#08090b;color:#f4f1e8;font-family:'Space Grotesk','ZY Sans','Microsoft YaHei',sans-serif}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 80% at 60% 45%,#000 20%,transparent 82%)}
-.orb{position:absolute;border-radius:50%;filter:blur(80px)}
-.orb-a{width:460px;height:460px;right:-100px;top:-160px;background:rgba(200,255,77,.18)}
-.orb-b{width:420px;height:420px;left:-160px;bottom:-220px;background:rgba(255,122,69,.14)}
-header{position:absolute;left:70px;right:70px;top:46px;display:flex;align-items:center;justify-content:space-between;z-index:2}
-.brand{display:flex;align-items:center;gap:14px}
-.mark{width:44px;height:44px;border-radius:13px;background:#c8ff4d;color:#0b0c0e;display:grid;place-items:center;font-weight:700;font-size:16px;letter-spacing:-.05em}
-.brand b{display:block;font-size:17px;line-height:1.1;font-weight:600}
-.brand small{display:block;margin-top:5px;font:400 9px 'Space Grotesk',monospace;letter-spacing:.22em;color:#8d939d}
-.top-right{font:500 10px 'Space Grotesk',monospace;letter-spacing:.22em;color:#8d939d;border:1px solid rgba(255,255,255,.15);padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.03)}
-.copy{position:absolute;left:70px;top:150px;width:760px;z-index:2}
-.eyebrow{display:flex;align-items:center;gap:12px;font:500 10px 'Space Grotesk',monospace;letter-spacing:.22em;color:#9ba1ab;margin-bottom:24px}
-.eyebrow i{display:block;width:38px;height:1px;background:#c8ff4d}
-h1{margin:0;font-size:76px;line-height:1.16;letter-spacing:-.055em;font-weight:600}
-.serif{font-family:'ZY Serif','Noto Serif SC',serif;font-weight:700;letter-spacing:-.03em}
-.accent{color:#c8ff4d}
-.lead{margin:24px 0 0;font-size:19px;line-height:1.7;color:#b9bec7;letter-spacing:-.01em}
-.tags{position:absolute;left:70px;bottom:46px;display:flex;gap:10px;z-index:2}
-.tags span{font:500 11px 'Space Grotesk',monospace;color:#c5cad2;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);padding:9px 14px;border-radius:999px}
-.tags span:first-child{color:#0b0c0e;background:#c8ff4d;border-color:#c8ff4d}
-.panel{position:absolute;right:56px;top:155px;width:310px;border-radius:20px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(160deg,rgba(26,30,37,.95),rgba(11,13,16,.98));box-shadow:0 36px 90px rgba(0,0,0,.6);overflow:hidden;transform:rotate(3deg);z-index:2}
-.panel-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);font:500 9px 'Space Grotesk',monospace;letter-spacing:.08em;color:#8d939d}
-.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#ff6b5e}.dots i:nth-child(2){background:#f7c84b}.dots i:nth-child(3){background:#6ee7a8}
-.live{margin-left:auto;color:#c8ff4d;font-size:8px;letter-spacing:.14em}
-.panel-body{padding:18px 16px}
-.trace{font:500 8px 'Space Grotesk',monospace;letter-spacing:.14em;color:#6b7280;margin-bottom:14px}.trace span{color:#9ba1ab}
-.step{display:flex;align-items:center;gap:10px;padding:11px 11px;border-radius:12px;margin-bottom:7px;border:1px solid transparent;font:600 11px 'Space Grotesk',monospace;letter-spacing:.1em}
-.step small{font:400 10px 'ZY Sans','Microsoft YaHei',sans-serif;color:#6b7280;letter-spacing:0;margin-left:auto}
-.step.on{background:rgba(200,255,77,.08);border-color:rgba(200,255,77,.3)}
-.step i{width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.3);flex:none}
-.step.on i{background:#c8ff4d;border-color:#c8ff4d;box-shadow:0 0 0 4px rgba(200,255,77,.12)}
-.step.on small{color:#c8ff4d}
-.bar{margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.09)}
-.bar-head{display:flex;justify-content:space-between;font:500 8px 'Space Grotesk',monospace;letter-spacing:.13em;color:#6b7280;margin-bottom:8px}.bar-head b{color:#f4f1e8;font-weight:500}
-.track{height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}.track i{display:block;width:72%;height:100%;background:linear-gradient(90deg,#c8ff4d,#f1ffa6);border-radius:inherit}
-.footer{position:absolute;right:70px;bottom:46px;z-index:2;text-align:right;font:500 10px 'Space Grotesk',monospace;letter-spacing:.1em;color:#8d939d}
-.footer b{display:block;font-size:17px;letter-spacing:-.02em;color:#f4f1e8;margin-bottom:6px}
+body{position:relative;background:#f7f5f0;color:#16171a;font-family:'Space Grotesk','ZY Sans','Microsoft YaHei',sans-serif;padding:64px 72px;display:flex;flex-direction:column}
+.rule{position:absolute;left:0;right:0;height:1px;background:#dfdcd3}
+.rule.top{top:0;height:8px;background:#16171a}
+header{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:42px;height:42px;border-radius:9px;background:#16171a;color:#f7f5f0;display:grid;place-items:center;font-weight:600;font-size:15px;letter-spacing:-.04em}
+.brand b{display:block;font-size:16px;line-height:1.1;font-weight:600}
+.brand small{display:block;margin-top:5px;font:400 8.5px 'Space Grotesk',monospace;letter-spacing:.22em;color:#8b8f97}
+.top-right{font:500 9.5px 'Space Grotesk',monospace;letter-spacing:.2em;color:#8b8f97}
+.eyebrow{margin-top:58px;display:flex;align-items:center;gap:12px;font:500 10px 'Space Grotesk',monospace;letter-spacing:.18em;color:#71767f}
+.eyebrow i{display:block;width:34px;height:1px;background:#20513f}
+h1{margin:22px 0 0;font-size:70px;line-height:1.16;letter-spacing:-.05em;font-weight:600}
+.serif{font-family:'ZY Serif','Noto Serif SC',serif;font-weight:700;color:#20513f;letter-spacing:-.02em}
+.lead{margin:24px 0 0;font-size:17px;line-height:1.7;color:#4a4e56;max-width:620px}
+footer{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding-top:26px;border-top:1px solid #dfdcd3}
+.metrics{display:flex;gap:44px}
+.metric b{display:block;font:600 22px/1 'Space Grotesk',sans-serif;letter-spacing:-.03em}
+.metric span{display:block;margin-top:7px;font-size:9.5px;letter-spacing:.04em;color:#8b8f97}
+.url{font:500 10.5px 'Space Grotesk',monospace;letter-spacing:.12em;color:#71767f;text-align:right}
+.url b{display:block;font-size:14px;letter-spacing:-.01em;color:#16171a;margin-bottom:5px}
 </style>
 </head>
 <body>
-<div class="grid"></div><div class="orb orb-a"></div><div class="orb orb-b"></div>
+<div class="rule top"></div>
 <header>
   <div class="brand"><span class="mark">ZY</span><span><b>钟悦</b><small>ZHONG YUE</small></span></div>
   <div class="top-right">AI AGENT / RAG · PORTFOLIO 2026</div>
 </header>
-<section class="copy">
-  <div class="eyebrow"><i></i>EVALUATION-FIRST · AUDITABLE SYSTEMS</div>
-  <h1>把模型的<span class="serif accent">探索</span>，<br>变成<span class="serif accent">可复现</span>的系统。</h1>
-  <p class="lead">Agent Runtime · Agentic RAG · Trace &amp; Replay</p>
-</section>
-<aside class="panel">
-  <div class="panel-top"><span class="dots"><i></i><i></i><i></i></span><span>runtime / trace_viewer</span><span class="live">● LIVE</span></div>
-  <div class="panel-body">
-    <div class="trace">TRACE <span>7f3a…c91e</span></div>
-    <div class="step on"><i></i>PLAN<small>预算 34%</small></div>
-    <div class="step"><i></i>ACT<small>12 tools</small></div>
-    <div class="step"><i></i>OBSERVE<small>recoverable</small></div>
-    <div class="step"><i></i>VERIFY<small>checkpoint</small></div>
-    <div class="bar"><div class="bar-head"><span>CONTEXT BUDGET</span><b>72%</b></div><div class="track"><i></i></div></div>
+<div class="eyebrow"><i></i>可审计系统 · 评测优先</div>
+<h1>把模型的<span class="serif">探索</span>，<br>变成<span class="serif">可复现</span>的系统。</h1>
+<p class="lead">Agent Runtime · Agentic RAG · Trace / Replay</p>
+<footer>
+  <div class="metrics">
+    <div class="metric"><b>446</b><span>单元测试累计</span></div>
+    <div class="metric"><b>20 × 3</b><span>真实 PR 配对评测</span></div>
+    <div class="metric"><b>0.9811</b><span>Recall@5 · n=53</span></div>
   </div>
-</aside>
-<div class="tags"><span>review-runtime</span><span>cook-rag</span><span>217 tests</span><span>20 × 3 eval</span></div>
-<div class="footer"><b>lumikk3.github.io</b>CODE · TRACE · EVIDENCE</div>
+  <div class="url"><b>lumikk3.github.io</b>CODE · TRACE · EVIDENCE</div>
+</footer>
 </body>
 </html>
