@@ -1,4 +1,4 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-Sitemap: https://zhongyue.pages.dev/sitemap.xml
+Sitemap: https://zhongyue.3634466429.workers.dev/sitemap.xml
