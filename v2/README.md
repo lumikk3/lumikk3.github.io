@@ -42,44 +42,48 @@ Node 需要 ≥ 22.12（Astro 5）。构建耗时约 1 秒。
 
 ## 部署
 
-仓库根目录是旧版单页站，新站在 `v2/` 子目录 —— 所以构建时**必须把根目录指向 `v2`**，否则会去读根目录那套旧文件。
+**线上地址：<https://lumikk3.github.io/>**
 
-产物是 `dist/`，两家都免备案、免费用、自动 HTTPS。
+发布走 GitHub Pages + Actions，`.github/workflows/deploy.yml` 会在 push 到 `main` 时自动构建 `v2/` 并部署到 Pages 根目录。**不需要本地构建，也不需要任何平台账号配置。**
 
-### 通用设置（两家一样）
+### 为什么是 GitHub Pages
 
-| 项 | 值 |
-|---|---|
-| 仓库 | `lumikk3/lumikk3.github.io`，分支 `main` |
-| Root Directory / 根目录 | **`v2`** |
-| Framework preset | Astro（或 Static / None） |
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Node 版本 | **≥ 22.19**（Astro 5 的依赖硬要求，平台默认的 18/20 会构建失败） |
+| 方案 | 国内可用性 | 备注 |
+|---|---|---|
+| **GitHub Pages** | ✅ 基本都能直连 | 当前方案，免费免备案 |
+| Cloudflare Workers（`*.workers.dev`） | ❌ 域名被 DNS 污染 | 项目还留着，可作海外备份 |
+| EdgeOne Makers | ⚠️ 绑域名必须 ICP 备案 | 项目还留着，备案后可用 |
+| 自购域名 + 任意托管 | ✅ | 约 70 元/年，唯一好处是地址短、换托管不用重印二维码 |
 
-环境变量里加一条：
+仓库 `Settings → Pages → Source` 必须是 **GitHub Actions**（选 `Deploy from a branch` 会读到空目录）。
 
-```text
-NODE_VERSION=22.19.0
+### 日常更新流程
+
+```bash
+# 改内容
+vim v2/src/data/content.ts
+git add -A && git commit -m "update"
+git push origin main          # 需要时加代理：git -c http.proxy=http://127.0.0.1:7897 push
 ```
 
-### 方案一：EdgeOne Pages（国内访问优先推荐）
-
-1. <https://edgeone.ai/products/pages>，微信/QQ 登录并实名
-2. 「创建项目」→ 连接 GitHub → 选 `lumikk3/lumikk3.github.io`
-3. 按上表填（重点是根目录 `v2` 和 `NODE_VERSION`）
-4. 部署完成后拿到 `xxx.edgeone.app` 域名
-
-### 方案二：Cloudflare Pages（备选 / 海外）
-
-1. <https://dash.cloudflare.com> → Workers & Pages → Create → Pages → 连接 Git
-2. 同样按上表填；Root directory 在 Advanced 里，环境变量加 `NODE_VERSION=22.19.0`
-3. 拿到 `xxx.pages.dev`
-
-> 建议两边都部署同一份代码：国内用 EdgeOne 的域名做二维码指向，Cloudflare 作为备份与海外访问。
-> 两个平台都支持绑定自己的域名（免费），自定义域只需要改 DNS，不用改代码。
+推上去后 1–2 分钟自动发布，可以在 Actions 页看进度。
 
 ### 换域名后要改三处
+
+1. `astro.config.mjs` 里的 `site`
+2. `public/robots.txt` 里的 Sitemap 行
+3. 重新生成二维码（下）
+
+```bash
+# 在 v2/ 目录下
+python ../../_tools/make_qr.py https://新域名/
+# 产物：public/assets/qr-site.png 与 qr-site.svg
+```
+
+### 附：Cloudflare Workers 部署（备用，海外）
+
+仓库里保留了 `wrangler.jsonc` + `worker.js`。若要在 Cloudflare 上再挂一份：
+项目 `zhongyue` → Build command `npm run build`，Deploy `npx wrangler deploy`，Advanced → Path 填 `v2`，环境变量 `NODE_VERSION=22.19.0`。地址是 `https://zhongyue.3634466429.workers.dev`（国内打不开，仅作备份）。
 
 1. `astro.config.mjs` 里的 `site`
 2. `public/robots.txt` 里的 Sitemap 行
