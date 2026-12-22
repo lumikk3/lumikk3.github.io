@@ -42,23 +42,39 @@ Node 需要 ≥ 22.12（Astro 5）。构建耗时约 1 秒。
 
 ## 部署
 
-产物是 `dist/` 目录，随便哪个静态托管都能放。下面两家都免备案、免费用、自动 HTTPS。
+仓库根目录是旧版单页站，新站在 `v2/` 子目录 —— 所以构建时**必须把根目录指向 `v2`**，否则会去读根目录那套旧文件。
+
+产物是 `dist/`，两家都免备案、免费用、自动 HTTPS。
+
+### 通用设置（两家一样）
+
+| 项 | 值 |
+|---|---|
+| 仓库 | `lumikk3/lumikk3.github.io`，分支 `main` |
+| Root Directory / 根目录 | **`v2`** |
+| Framework preset | Astro（或 Static / None） |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node 版本 | **≥ 22.19**（Astro 5 的依赖硬要求，平台默认的 18/20 会构建失败） |
+
+环境变量里加一条：
+
+```text
+NODE_VERSION=22.19.0
+```
 
 ### 方案一：EdgeOne Pages（国内访问优先推荐）
 
-1. 打开 <https://edgeone.ai/products/pages>，用微信/QQ 登录并实名
-2. 「创建项目」→ 连接 GitHub 仓库（先把本项目 push 上去）
-3. 构建设置：
-   - 框架预设：**Astro**
-   - 构建命令：`npm run build`
-   - 输出目录：`dist`
-4. 部署完成后会得到一个 `xxx.edgeone.app` 域名，直接可访问
+1. <https://edgeone.ai/products/pages>，微信/QQ 登录并实名
+2. 「创建项目」→ 连接 GitHub → 选 `lumikk3/lumikk3.github.io`
+3. 按上表填（重点是根目录 `v2` 和 `NODE_VERSION`）
+4. 部署完成后拿到 `xxx.edgeone.app` 域名
 
 ### 方案二：Cloudflare Pages（备选 / 海外）
 
 1. <https://dash.cloudflare.com> → Workers & Pages → Create → Pages → 连接 Git
-2. Build command `npm run build`，Output directory `dist`
-3. 得到 `xxx.pages.dev`
+2. 同样按上表填；Root directory 在 Advanced 里，环境变量加 `NODE_VERSION=22.19.0`
+3. 拿到 `xxx.pages.dev`
 
 > 建议两边都部署同一份代码：国内用 EdgeOne 的域名做二维码指向，Cloudflare 作为备份与海外访问。
 > 两个平台都支持绑定自己的域名（免费），自定义域只需要改 DNS，不用改代码。
