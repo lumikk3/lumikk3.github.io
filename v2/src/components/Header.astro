@@ -1,0 +1,24 @@
+---
+import { profile, ui } from "../data/content";
+import type { Locale } from "../data/content";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const base = lang === "zh" ? "" : "/en";
+---
+<header class="site-head">
+  <div class="wrap row">
+    <a class="brand" href={base + "/"}>
+      <span class="dot">钟</span>
+      <span>{profile.name[lang]}</span>
+    </a>
+    <nav class="head-nav">
+      <a href={base + "/#work"}>{t.navWork}</a>
+      <a href={base + "/#contact"}>{t.navContact}</a>
+      <a class="lang" href={t.langHref}>{t.langLabel}</a>
+    </nav>
+  </div>
+</header>

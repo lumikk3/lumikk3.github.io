@@ -1,0 +1,115 @@
+---
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { profile, ui, projects, skills } from "../data/content";
+import type { Locale } from "../data/content";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const base = lang === "zh" ? "" : "/en";
+const skillGroups = skills[lang];
+---
+<Header lang={lang} />
+
+<main>
+  <section class="hero wrap">
+    <div class="badge"><i></i>{t.badge}</div>
+    <h1>{profile.name[lang]}</h1>
+    <p class="tagline">{t.tagline}</p>
+    <p class="meta">{profile.school[lang]} · {profile.degree[lang]}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={profile.resume} download>{t.ctaResume}</a>
+      <a class="btn" href={`mailto:${profile.mail}`}>{t.ctaMail}</a>
+      <a class="btn" href={profile.github} target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <p class="eyebrow">{t.workTitle}</p>
+      <div class="cards">
+        {
+          projects.map((p) => {
+            const c = p[lang];
+            return (
+              <a class="card" href={`${base}/work/${p.slug}`}>
+                <div class="thumb">
+                  <img src={p.cover} alt={p.alt} width="720" height="450" loading="lazy" />
+                </div>
+                <div class="body">
+                  <h3>{c.title}</h3>
+                  <p class="sub">{c.subtitle} · {p.period}</p>
+                  <p class="desc">{c.summary}</p>
+                  <div class="tags">
+                    {p.tags.map((tag) => <span class="tag">{tag}</span>)}
+                  </div>
+                  {c.flag && <span class="flag">{c.flag}</span>}
+                  <div class="more">{t.cardMore} →</div>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+      <p class="caption" style="margin-top:22px">{t.workHint}</p>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <p class="eyebrow">{t.skillsTitle}</p>
+      <div class="skill-grid">
+        {
+          skillGroups.map((g) => (
+            <div class="skill">
+              <h4>{g.h}</h4>
+              <div class="tags">
+                {g.items.map((i) => <span>{i}</span>)}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="edu">
+    <div class="wrap">
+      <p class="eyebrow">{t.eduTitle}</p>
+      <div class="edu">
+        <div>
+          <p class="school">{profile.school[lang]}</p>
+          <p class="line">{profile.degree[lang]}</p>
+        </div>
+        <div>
+          <p class="line">{profile.honors[lang]}</p>
+          <p class="line">{profile.courses[lang]}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">{t.contactTitle}</p>
+      <div class="contact">
+        <div>
+          <p style="color:var(--ink-2);margin-bottom:10px">{t.contactLead}</p>
+          <a class="mail" href={`mailto:${profile.mail}`}>{profile.mail}</a>
+          <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">
+            <a href={profile.github} target="_blank" rel="noopener">{t.githubLabel} ↗ {profile.githubHandle}</a>
+          </p>
+        </div>
+        <div class="qr-box">
+          <img src="/assets/wechat-qr.png" alt={t.qrWechat} width="108" height="108" loading="lazy" />
+          <div class="cap">{t.qrWechat}<br />{t.qrWechatHint}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<Footer lang={lang} />

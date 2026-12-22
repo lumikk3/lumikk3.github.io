@@ -1,0 +1,145 @@
+---
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { ui, projects } from "../data/content";
+import type { Locale, Project } from "../data/content";
+
+interface Props {
+  lang: Locale;
+  project: Project;
+}
+const { lang, project } = Astro.props;
+const t = ui[lang];
+const c = project[lang];
+const base = lang === "zh" ? "" : "/en";
+const other = projects.find((p) => p.slug !== project.slug)!;
+---
+<Header lang={lang} />
+
+<main>
+  <div class="wrap">
+    <div class="article-head narrow">
+      <a class="crumb" href={base + "/#work"}>← {t.back}</a>
+      <h1>{c.title}</h1>
+      <p class="sub">{c.subtitle}</p>
+      <div class="meta">
+        <span>{c.role}</span>
+        <span>{project.period}</span>
+      </div>
+      <div class="tags">
+        {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    </div>
+  </div>
+
+  {
+    c.note && (
+      <div class="wrap">
+        <p class="note plain narrow">{c.note}</p>
+      </div>
+    )
+  }
+
+  <section class="section" style="border-top:none;padding-top:36px">
+    <div class="wrap">
+      <div class="prose narrow">
+        {c.lead.map((p) => <p set:html={p} />)}
+      </div>
+
+      <figure class="shot arch">
+        <a href={project.arch} target="_blank" rel="noopener">
+          <picture>
+            <source media="(max-width: 640px)" srcset={project.archMobile} />
+            <img src={project.arch} alt={t.archTitle} loading="lazy" />
+          </picture>
+        </a>
+        <figcaption>{t.archTitle}</figcaption>
+      </figure>
+
+      <div class="shots two">
+        {
+          c.shots.map((s) => (
+            <figure class="shot">
+              {s.video ? (
+                <video
+                  src={s.src}
+                  poster={s.poster}
+                  controls
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                />
+              ) : (
+                <a href={s.src} target="_blank" rel="noopener">
+                  <img src={s.src} alt={s.caption} loading="lazy" />
+                </a>
+              )}
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <h2 class="eyebrow narrow" style="margin-top:56px">{t.decisions}</h2>
+      {
+        c.decisions.map((d, i) => (
+          <div class="decision narrow">
+            <span class="num">0{i + 1}</span>
+            <h3>{d.h}</h3>
+            {d.p.map((p) => <p set:html={p} />)}
+          </div>
+        ))
+      }
+
+      <h2 class="eyebrow narrow" style="margin-top:56px">{t.results}</h2>
+      <div class="table-wrap narrow">
+        <table>
+          <thead>
+            <tr>{c.table.head.map((h) => <th>{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {
+              c.table.rows.map((row) => (
+                <tr>
+                  {row.map((cell, i) => <td data-label={c.table.head[i]}>{cell}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      {c.table.caption && <p class="caption narrow">{c.table.caption}</p>}
+
+      <h2 class="eyebrow narrow" style="margin-top:56px">{t.boundaryTitle}</h2>
+      <ul class="boundary narrow">
+        {c.boundaries.map((b) => <li set:html={b} />)}
+      </ul>
+
+      <div class="links narrow">
+        {
+          project.links.map((l) => (
+            <a class="btn" href={l.href} target="_blank" rel="noopener">
+              {l.label === "repo" ? t.repo : t.live} ↗ {l.text}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow narrow">{t.next}</p>
+      <a class="next narrow" href={`${base}/work/${other.slug}`}>
+        <span>
+          <strong>{other[lang].title}</strong>
+          <span style="display:block;color:var(--ink-3);font-size:14px">{other[lang].subtitle}</span>
+        </span>
+        <span style="color:var(--accent);font-weight:600">→</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<Footer lang={lang} />

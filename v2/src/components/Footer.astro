@@ -1,0 +1,23 @@
+---
+import { profile, ui } from "../data/content";
+import type { Locale } from "../data/content";
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <div class="foot-txt">
+      <div>© {year} {profile.name[lang]}</div>
+      <div style="margin-top:6px">{t.footerNote}</div>
+    </div>
+    <div class="foot-qr">
+      <img src="/assets/qr-site.png" alt={t.footerQr} width="96" height="96" loading="lazy" />
+      <span>{t.footerQr}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+<Base
+  title="页面不存在 · 钟悦"
+  description="这个页面不存在，回到首页看看。"
+  ogImage="/og.png"
+  lang="zh-CN"
+  path="/404"
+>
+  <Header lang="zh" />
+  <main>
+    <section class="section wrap" style="padding-block:120px">
+      <p class="eyebrow">404</p>
+      <h1 style="font-size:clamp(32px,6vw,52px);letter-spacing:-0.03em">这个页面不存在</h1>
+      <p style="margin-top:16px;color:var(--ink-2)">可能是链接写错了，或者页面已经移走。</p>
+      <div class="actions" style="margin-top:28px">
+        <a class="btn btn-primary" href="/">回首页</a>
+        <a class="btn" href="/en/">English</a>
+      </div>
+    </section>
+  </main>
+  <Footer lang="zh" />
+</Base>

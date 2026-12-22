@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import Home from "../components/Home.astro";
+import { profile } from "../data/content";
+---
+<Base
+  title={`${profile.name.zh} · Agent 开发实习生 · 作品集`}
+  description="钟悦（Zhong Yue），江西财经大学软件工程。Agent 开发方向：Agentic RAG 菜谱问答系统、AI 面试平台 LangGraph/MCP 编排层改造。"
+  ogImage="/og.png"
+  lang="zh-CN"
+  path="/"
+>
+  <Home lang="zh" />
+</Base>

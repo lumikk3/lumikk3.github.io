@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import Home from "../../components/Home.astro";
+import { profile } from "../../data/content";
+---
+<Base
+  title={`${profile.name.en} · Agent Engineering Portfolio`}
+  description="Zhong Yue, software engineering student. Agentic RAG with four-way hybrid retrieval, and a LangGraph/MCP orchestration Layer for an AI interview platform."
+  ogImage="/og.png"
+  lang="en"
+  path="/en/"
+>
+  <Home lang="en" />
+</Base>

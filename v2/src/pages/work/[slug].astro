@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectPage from "../../components/ProjectPage.astro";
+import { projects } from "../../data/content";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const c = project.zh;
+---
+<Base
+  title={`${c.title} · ${c.subtitle} · 钟悦`}
+  description={c.summary}
+  ogImage={`/assets/${project.slug}/og.jpg`}
+  lang="zh-CN"
+  path={`/work/${project.slug}`}
+>
+  <ProjectPage lang="zh" project={project} />
+</Base>
