@@ -1,7 +1,7 @@
 ﻿import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://zhongyue.3634466429.workers.dev',
+  site: 'https://lumikk3.github.io',
   build: {
     inlineStylesheets: 'auto',
   },

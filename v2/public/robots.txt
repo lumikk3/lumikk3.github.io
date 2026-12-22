@@ -1,4 +1,4 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: https://zhongyue.3634466429.workers.dev/sitemap.xml
+Sitemap: https://lumikk3.github.io/sitemap.xml
